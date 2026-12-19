@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LESSONS, addGuess, check, hardest, makeSteps, mastered, practiceSteps, rights } from '../js/lessons.js';
+import { LESSONS, addGuess, check, hardest, makeSteps, mastered, nextKey, rights } from '../js/lessons.js';
 
 const ROUNDS = 300;
 const asked = (steps) => steps.filter((s) => s.k === 'find').map((s) => s.pc);
+const practice = (pcs, last, n = 10) => { const out = []; while (out.length < n) out.push(nextKey(pcs, last, out).pc); return out; };
 
 test('every lesson has 12 steps, asks only for its own keys, and for all of them', () => {
   for (let r = 0; r < ROUNDS; r++) {
@@ -19,7 +20,7 @@ test('every lesson has 12 steps, asks only for its own keys, and for all of them
 
 test('the same key never comes twice in a row, or three times with only a few keys', () => {
   for (let r = 0; r < ROUNDS; r++) {
-    for (const steps of [makeSteps('w-all', {}), practiceSteps({ 0: '1', 2: '0', 4: '111', 5: '01' })]) asked(steps).forEach((p, i, a) => assert.notEqual(p, a[i - 1]));
+    for (const pcs of [asked(makeSteps('w-all', {})), practice([0, 2, 4, 5], { 0: '1', 2: '0', 4: '111', 5: '01' })]) pcs.forEach((p, i, a) => assert.notEqual(p, a[i - 1]));
     asked(makeSteps('w-cd', { 0: '0000' })).forEach((p, i, a) => assert.ok(!(p === a[i - 1] && p === a[i - 2])));
   }
 });
@@ -32,11 +33,14 @@ test('with two keys you cannot just tap every other one', () => {
 
 test('practice asks for the hard keys more often', () => {
   let hard = 0, n = 0;
-  for (let r = 0; r < ROUNDS; r++) for (const p of asked(practiceSteps({ 0: '1111', 2: '1111', 4: '1111', 5: '1111', 7: '0000' }))) { n++; hard += p === 7; }
+  for (let r = 0; r < ROUNDS; r++) for (const p of practice([0, 2, 4, 5, 7], { 0: '1111', 2: '1111', 4: '1111', 5: '1111', 7: '0000' })) { n++; hard += p === 7; }
   assert.ok(hard / n > 0.35, `${hard / n}`);
 });
 
-test('practice works with a single learned key', () => assert.equal(practiceSteps({ 0: '0' }).length, 10));
+test('practice asks only for the chosen keys, learned or not', () => {
+  assert.deepEqual(practice([6], {}, 3), [6, 6, 6]);
+  assert.deepEqual([...new Set(practice([1, 5, 11], { 0: '0' }, 200))].sort((a, b) => a - b), [1, 5, 11]);
+});
 
 test('the last 10 guesses decide: ten right in a row is mastered, one miss ends it', () => {
   let last;

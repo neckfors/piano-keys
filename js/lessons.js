@@ -44,23 +44,19 @@ function lessonDrill(pcs, n, last) {
   return out.map(find);
 }
 
-// n questions picked by chance, where a key you always miss is seven times as likely as one you know
-function practiceDrill(pcs, n, last) {
-  const out = [];
-  while (out.length < n) {
-    const now = pcs.filter(free(out, pcs)), weight = now.map((p) => 1 + 6 * missShare(last[p]));
-    let at = Math.random() * weight.reduce((a, b) => a + b, 0), i = 0;
-    while (i < now.length - 1 && (at -= weight[i]) > 0) i++;
-    out.push(now[i]);
-  }
-  return out.map(find);
+// The next question in practice, picked by chance: a key you always miss is seven times as likely as one you know.
+// out: the keys (pc) asked so far
+export function nextKey(pcs, last, out) {
+  const now = pcs.filter(free(out, pcs)), weight = now.map((p) => 1 + 6 * missShare(last[p]));
+  let at = Math.random() * weight.reduce((a, b) => a + b, 0), i = 0;
+  while (i < now.length - 1 && (at -= weight[i]) > 0) i++;
+  return find(now[i]);
 }
 
 export function makeSteps(id, last = {}) {
   const { pcs, teach, where } = LESSONS.find((l) => l.id === id);
   return teach ? [{ k: 'teach', pcs, where }, ...lessonDrill(pcs, STEPS - 1, last)] : lessonDrill(pcs, STEPS, last);
 }
-export const practiceSteps = (last) => practiceDrill(Object.keys(last).map(Number), 10, last);
 
 // any octave counts
 export const check = (step, midi) => midi % 12 === step.pc;

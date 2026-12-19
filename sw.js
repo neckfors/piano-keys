@@ -1,5 +1,5 @@
 // Service worker. sw.js is generated from sw.template.js by `py -3 -I build-sw.py` (fills in VERSION and FILES).
-const VERSION = '2026.12.19.4';
+const VERSION = '2026.12.19.5';
 const FILES = [
  "./",
  "manifest.webmanifest",
@@ -15,6 +15,7 @@ const FILES = [
  "js/piano.js",
  "js/pitch.js",
  "js/play.js",
+ "js/practice.js",
  "js/staff.js",
  "js/store.js",
  "samples/A3.mp3",

@@ -6,9 +6,10 @@ An installable web app for learning the piano keys and their notes. Works offlin
 
 - **Lessons**: nine short lessons that add a few keys at a time: C D, E F, those four together, G A B, all white keys, two
   black keys, three black keys, all black keys, all keys. First you see the new keys, then the app names one and you tap or
-  play it. A wrong key shows which one you hit and where the right one is.
+  play it. A wrong key turns red, and the right one yellow.
 - **Notes**: every key is also shown as a note on the five lines.
-- **Practice**: ten questions on the keys you have learned, mostly the ones you miss.
+- **Practice**: choose which keys you want, then find them one by one while a timer runs down. You set the seconds for each
+  key, also while playing. The keys you miss come more often, and it goes on until you stop.
 - **Piano**: one octave coloured by your last 10 guesses for each key, from red to green. Ten right in a row gives the key a
   star, and one miss takes it away. Tap a key for its sound, its note and your last guesses.
 - **Play**: freestyle. Play any key on your piano and the app names it, or play on the screen.
@@ -31,10 +32,11 @@ Then open http://localhost:8771. On localhost the offline part is off unless you
 
 | File | What |
 |---|---|
-| `js/app.js` | start, tabs, lesson list, practice, about, updates |
+| `js/app.js` | start, tabs, lesson list, about, updates |
 | `js/piano.js` | Piano tab, and the keyboard coloured by how well you know it |
 | `js/staff.js` | notes on the five lines |
 | `js/lesson.js` | the lesson screens |
+| `js/practice.js` | Practice tab: choosing keys, the timer, the result |
 | `js/lessons.js` | lesson contents, which question comes next, how well a key is known |
 | `js/play.js` | freestyle, screen piano, microphone setup |
 | `js/audio.js` | piano sound and microphone |

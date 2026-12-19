@@ -1,6 +1,6 @@
-// The lesson (and practice) screens: see the keys, tap the key, and the result.
-import { h, keyboard, place, spoken, SHARP, FLAT, isBlack, bothNames } from './keys.js';
-import { LESSONS, addGuess, check, join, listNames, makeSteps, mastered, practiceSteps } from './lessons.js';
+// The lesson screens: see the keys, tap the key, and the result.
+import { h, keyboard, place, spoken, SHARP, FLAT, isBlack } from './keys.js';
+import { LESSONS, addGuess, check, join, listNames, makeSteps, mastered } from './lessons.js';
 import { noteOn, noteOff, mic, micProblem, stayAwake } from './audio.js';
 import { staff, onLine } from './staff.js';
 import { heat, scale, star } from './piano.js';
@@ -9,9 +9,7 @@ import { go, show, toggle } from './app.js';
 
 export function startLesson(id) {
   if (S.run?.id !== id) {
-    const practice = id === 'practice';
-    const keys = practice ? Object.keys(S.last).map(Number) : LESSONS.find((l) => l.id === id).pcs;
-    S.run = { id, at: 0, steps: practice ? practiceSteps(S.last) : makeSteps(id, S.last), keys, right: 0, missed: [] };
+    S.run = { id, at: 0, steps: makeSteps(id, S.last), keys: LESSONS.find((l) => l.id === id).pcs, right: 0, missed: [] };
     save();
   }
   stayAwake(true);
@@ -51,7 +49,7 @@ function showStep() {
       const won = mastered(S.last[pc]) && !mastered(before);
       piano.light({ [shown]: 'good' }, new Set([shown]));
       foot.className = 'foot say good';
-      foot.replaceChildren(h('b', null, `Yes, that was ${step.name}`), won ? h('p.got', null, star(), `You have mastered ${step.name}`) : '');
+      foot.replaceChildren(won ? h('p.got', null, star(), `You have mastered ${step.name}`) : '');
       timer = setTimeout(next, won ? 2200 : first ? 900 : 1500);
       return;
     }
@@ -61,7 +59,7 @@ function showStep() {
     const wrong = [step.name[1] === '♭' ? FLAT[pc] : SHARP[pc], 'bad'], right = [step.name, 'gold'];
     draw(pc < step.pc ? [wrong, right] : [right, wrong]);
     foot.className = 'foot say bad';
-    foot.replaceChildren(h('b', null, `That was ${bothNames(pc)}`), h('p', null, `${place(step.pc, step.name)}.`),
+    foot.replaceChildren(h('p', null, `${place(step.pc, step.name)}.`),
       h('p', null, h('b', null, `${S.listen && mic.on ? 'Play' : 'Tap'} ${step.name} to go on.`)));
   }
 
@@ -105,19 +103,19 @@ function showStep() {
 
 function finish(run) {
   const lesson = LESSONS.find((l) => l.id === run.id), tries = run.steps.filter((s) => s.k === 'find').length;
-  if (lesson) S.done[run.id] = (S.done[run.id] || 0) + 1;
+  S.done[run.id] = (S.done[run.id] || 0) + 1;
   S.run = null;
   save();
   const well = run.right >= tries * 0.75;
-  const next = lesson && LESSONS[LESSONS.indexOf(lesson) + 1];
-  const what = lesson && (lesson.what || join(lesson.pcs.map((p) => SHARP[p])));
+  const next = LESSONS[LESSONS.indexOf(lesson) + 1];
+  const what = lesson.what || join(lesson.pcs.map((p) => SHARP[p]));
   show(h('div.lesson', null,
     h('div.body.result', null,
-      h('h2', null, !lesson ? 'Practice done' : well ? `You know ${what}` : `A good start on ${what}`),
+      h('h2', null, well ? `You know ${what}` : `A good start on ${what}`),
       h('p', null, `${run.right} of ${tries} right on the first try.`),
       run.missed.length ? h('p.soft', null, `${listNames(run.missed)} gave you trouble, so you will see more of ${run.missed.length > 1 ? 'them' : 'it'}.`) : null),
     scale(), heat(),
     h('div.foot', null,
-      !well || !next ? h('button.btn', { onclick: () => startLesson(run.id) }, lesson ? 'Do it again' : 'Practice more') : h('button.btn', { onclick: () => startLesson(next.id) }, `Next: ${next.title}`),
+      !well || !next ? h('button.btn', { onclick: () => startLesson(run.id) }, 'Do it again') : h('button.btn', { onclick: () => startLesson(next.id) }, `Next: ${next.title}`),
       h('button.btn.line', { onclick: () => go('home') }, 'Back to lessons'))));
 }

@@ -100,6 +100,26 @@ h2 { font-size: 27px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .dots .y { background: #3eb278; box-shadow: none; }
 .dots .n { background: #e2555a; box-shadow: none; }
 
+/* practice */
+.timer { display: flex; align-items: center; gap: 14px; padding: 4px 20px 0; }
+.tb { flex: 1; height: 18px; border-radius: 9px; background: var(--line); overflow: hidden; }
+.tb i { display: block; height: 100%; background: var(--gold); }
+.timer.ok .tb i { background: var(--green); }
+.timer.no .tb i { background: var(--felt); }
+.timer > b { width: 30px; font-size: 26px; line-height: 32px; text-align: center; }
+.cnt { flex: 1; font-size: 17px; }
+.pz { min-height: 44px; padding: 0 8px; font-weight: 600; }
+.pace { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; text-align: center; }
+.pace b { display: block; font-size: 32px; line-height: 1.1; }
+.pace small { color: var(--soft); font-size: 14px; }
+.rnd { width: 72px; height: 54px; border-radius: 12px; background: var(--ivory); box-shadow: inset 0 0 0 2px var(--lacquer); font-size: 32px; line-height: 1; touch-action: manipulation; }
+.rnd:disabled, .chips :disabled { opacity: .4; }
+.pace + .foot { padding-top: 4px; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: auto; }
+.chips button { min-height: 44px; border-radius: 10px; background: var(--ivory); box-shadow: inset 0 0 0 1px #9aa5b1; font-size: 15px; }
+.chips [aria-pressed=true] { background: var(--lacquer); color: #fff; font-weight: 700; }
+.hard.missed li { grid-template-columns: 90px 1fr; }
+
 /* the piano */
 .piano { background: var(--lacquer); padding: 12px 4px 0; flex: none; }
 .felt { height: 6px; background: var(--felt); }
@@ -138,6 +158,8 @@ h2 { font-size: 27px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
   .staff svg { max-height: 16vh; }
   .big.huge { font-size: 11vh; }
   .foot { padding: 10px 20px 12px; }
+  .pace { padding: 8px 20px; }
+  .pace + .foot { min-height: 0; }
 }
 
 /* phone on its side: text on the left, piano on the right; free play fills the width */
@@ -160,6 +182,9 @@ h2 { font-size: 27px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
   .back { min-height: 36px; }
   .scale { gap: 6px; padding-bottom: 6px; font-size: 12px; }
   .staff svg { max-height: 17vh; }
+  .pace { padding: 4px 20px; } .pace b { font-size: 24px; } .rnd { height: 44px; }
+  .chips button { min-height: 40px; }
+  .pick .btn { min-height: 44px; padding: 8px; } .pick .tabs button { min-height: 40px; }
   .free { display: flex; }
   .free .pad { display: flex; gap: 24px; padding: 6px 20px; }
   .free .seg { flex: 1; } .free .toggle { width: auto; margin: 0; }
