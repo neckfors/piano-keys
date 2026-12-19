@@ -1,0 +1,50 @@
+# Piano Keys
+
+An installable web app for learning the names of the piano keys. Works offline, and can listen to a real piano.
+
+- **Lessons**: six short lessons (black key pattern, C D E, F G A B, all white keys, octaves, sharps and flats). A wrong
+  answer shows which key you hit, where the right one is, and how to find it. Keys you miss come back more often.
+- **Practice**: ten mixed questions on the keys you have learned, and a keyboard showing which ones you know.
+- **Play**: freestyle. Play any key on your piano and the app names it, or play on the screen.
+- **Listening** can be switched on or off at any time. The sound is analysed on the device; nothing is recorded or sent.
+
+## Limits
+
+- One key at a time, not chords.
+- Keys above C7 (the last octave) are often too short and quiet to recognise.
+- While listening, the app itself is silent, so it does not hear its own sound.
+- The microphone needs https, or localhost.
+
+## Run it
+
+    py -3 -I serve.py
+
+Then open http://localhost:8771. On localhost the offline part is off unless you add `?sw` to the address.
+
+## Files
+
+| File | What |
+|---|---|
+| `js/app.js` | start, tabs, lesson list, practice, about, updates |
+| `js/lesson.js` | the lesson screens |
+| `js/lessons.js` | lesson contents, and which question comes next |
+| `js/play.js` | freestyle, screen piano, microphone setup |
+| `js/audio.js` | piano sound and microphone |
+| `js/pitch.js` | works out which key is sounding |
+| `js/keys.js` | key names and the on-screen keyboard |
+| `js/store.js` | saved progress |
+
+After any change run `py -3 -I build-sw.py`, so installed apps find the new version. `sw.js` is generated from `sw.template.js`.
+
+## Tests
+
+    node --test
+
+The note detection can also be tested on real recordings. Put Salamander piano samples in a folder as 48 kHz mono raw
+floats, named like the originals, and point `PIANO_SAMPLES` to it:
+
+    ffmpeg -i C4.mp3 -t 5 -ac 1 -ar 48000 -f f32le C4.f32
+
+## Credits
+
+Piano sound: Salamander Grand Piano by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

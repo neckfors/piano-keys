@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano Keys mockup</title>
+<style>
+:root {
+  --lacquer: #14181f; --lacquer2: #232a35; --ivory: #fbfcfd; --mist: #e4e9ee; --line: #c6ced7;
+  --ink: #14181f; --soft: #55606e; --felt: #b3202c; --lit: #ffc23d; --good: #1d8a5b; --goodbg: #d8efe4; --badbg: #f7dcdd;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: #cfd6dd; color: var(--ink); font: 16px/1.45 Bahnschrift, "Avenir Next", "Segoe UI", sans-serif; padding: 32px 16px 64px; }
+.page { max-width: 1220px; margin: auto; }
+.page > h1 { font-size: 26px; }
+.page > p { color: #3d4754; margin: 4px 0 28px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, 360px); gap: 36px 40px; justify-content: center; }
+figcaption { font-weight: 600; margin-bottom: 10px; }
+.phone { width: 360px; height: 700px; background: var(--mist); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 7px var(--lacquer), 0 14px 30px rgba(20,24,31,.3); }
+.in { padding: 20px; }
+.grow { flex: 1; }
+h2 { font-size: 27px; line-height: 1.15; font-weight: 700; }
+.soft { color: var(--soft); }
+.btn { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 10px; border: 0; background: var(--lacquer); color: #fff; font: 600 17px/1.2 inherit; font-family: inherit; }
+.btn.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+svg { display: block; width: 100%; height: auto; }
+
+/* the piano: lacquer block, red felt strip, keys */
+.piano { background: var(--lacquer); padding: 14px 5px 0; }
+.piano .felt { height: 6px; background: var(--felt); }
+
+/* lessons */
+.top { background: var(--lacquer); color: #fff; }
+.top .soft { color: #b3bdc9; }
+.top .btn { background: var(--lit); color: var(--ink); margin-top: 14px; }
+.list { list-style: none; padding: 0; }
+.list li { display: grid; grid-template-columns: 78px 1fr auto; gap: 14px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+.list li b { display: block; line-height: 1.2; }
+.list li small { color: var(--soft); font-size: 14px; }
+.list .now { background: var(--ivory); }
+.list .later { color: var(--soft); }
+.list .later svg { opacity: .5; }
+.mini { border: 2px solid var(--lacquer); border-top: 5px solid var(--felt); }
+.tick { color: var(--good); font-weight: 700; font-size: 14px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--ivory); border-top: 1px solid var(--line); text-align: center; font-size: 14px; }
+.tabs span { padding: 13px 0; color: var(--soft); }
+.tabs .on { color: var(--ink); font-weight: 700; box-shadow: inset 0 3px var(--felt); }
+
+/* lesson */
+.bar { display: flex; align-items: center; gap: 14px; padding: 16px 20px 0; }
+.bar .x { font-size: 22px; line-height: 1; }
+.bar .p { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar .p i { display: block; height: 100%; background: var(--ink); }
+.bar small { color: var(--soft); }
+.big { font-size: 108px; line-height: 1; font-weight: 700; }
+.ask { text-align: center; padding-top: 44px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices .btn { font-size: 24px; background: var(--ivory); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.say { padding: 18px 20px; }
+.say.bad { background: var(--badbg); }
+.say.good { background: var(--goodbg); }
+.say b { font-size: 19px; }
+
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 12px; }
+.key i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
+
+.level { display: flex; gap: 5px; margin: 20px 0 10px; }
+.level i { flex: 1; height: 26px; border-radius: 3px; background: var(--good); }
+.level .o { background: var(--line); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--line); border-radius: 10px; padding: 4px; text-align: center; }
+.seg span { padding: 9px 0; border-radius: 7px; }
+.seg .on { background: var(--ivory); font-weight: 700; }
+.past { display: flex; gap: 8px; margin-top: 6px; }
+.past span { flex: 1; text-align: center; padding: 7px 0; background: var(--ivory); border-radius: 7px; font-weight: 700; }
+.past span:last-child { background: var(--lit); }
+
+/* landscape */
+.wide { width: 100%; max-width: 760px; height: 352px; margin: auto; }
+.wide .bar { padding: 14px 20px; }
+.sw { display: inline-block; width: 40px; height: 22px; border-radius: 11px; background: var(--good); position: relative; vertical-align: -5px; margin-left: 8px; }
+.sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.last { margin-top: 44px; }
+text { font-family: Bahnschrift, "Segoe UI", sans-serif; font-weight: 700; font-size: 22px; text-anchor: middle; fill: #14181f; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="w" viewBox="0 0 350 210"><rect width="350" height="210" fill="#fbfcfd"/></symbol>
+  <symbol id="k" viewBox="0 0 350 210">
+    <path d="M50 0V210M100 0V210M150 0V210M200 0V210M250 0V210M300 0V210M350 0V210" stroke="#14181f" stroke-width="2"/>
+    <g fill="#14181f"><rect x="33" width="30" height="126" rx="3"/><rect x="87" width="30" height="126" rx="3"/><rect x="183" width="30" height="126" rx="3"/><rect x="235" width="30" height="126" rx="3"/><rect x="287" width="30" height="126" rx="3"/></g>
+  </symbol>
+</svg>
+
+<div class="page">
+<h1>Piano Keys: mockup</h1>
+<p>Ten screens. The small keyboard beside each lesson shows which keys it teaches.</p>
+
+<div class="row">
+
+<figure><figcaption>1. Lessons (start screen)</figcaption>
+<div class="phone">
+  <div class="top in">
+    <h2>Lesson 3: F, G, A, B</h2>
+    <p class="soft">You are halfway. About 3 minutes left.</p>
+    <span class="btn">Continue</span><p style="margin-top:12px;display:flex;justify-content:space-between">Listen to my piano<span class="sw"></span></p>
+  </div>
+  <ul class="list grow">
+    <li><div class="mini"><svg viewBox="0 0 350 210"><use href="#w"/><use href="#k"/><g fill="#ffc23d"><rect x="33" width="30" height="126"/><rect x="87" width="30" height="126"/><rect x="183" width="30" height="126"/><rect x="235" width="30" height="126"/><rect x="287" width="30" height="126"/></g></svg></div><div><b>Twos and threes</b><small>The black key pattern</small></div><span class="tick">Done</span></li>
+    <li><div class="mini"><svg viewBox="0 0 350 210"><use href="#w"/><rect width="150" height="210" fill="#ffc23d"/><use href="#k"/></svg></div><div><b>C, D, E</b><small>Around the two black keys</small></div><span class="tick">Done</span></li>
+    <li class="now"><div class="mini"><svg viewBox="0 0 350 210"><use href="#w"/><rect x="150" width="200" height="210" fill="#ffc23d"/><use href="#k"/></svg></div><div><b>F, G, A, B</b><small>Around the three black keys</small></div><small>6 of 12</small></li>
+    <li class="later"><div class="mini"><svg viewBox="0 0 350 210"><use href="#w"/><rect width="350" height="210" fill="#ffc23d"/><use href="#k"/></svg></div><div><b>All white keys</b><small>Mixed, a little faster</small></div></li>
+    <li class="later"><div class="mini"><svg viewBox="0 0 700 420"><use href="#w" width="350" height="420" preserveAspectRatio="none"/><rect width="700" height="420" fill="#fbfcfd"/><rect width="50" height="210" fill="#ffc23d"/><rect x="350" width="50" height="210" fill="#ffc23d"/><use href="#k" width="350" height="210"/><use href="#k" x="350" width="350" height="210"/></svg></div><div><b>Octaves</b><small>The same key, higher up</small></div></li>
+    <li class="later"><div class="mini"><svg viewBox="0 0 350 210"><use href="#w"/><use href="#k"/><g fill="#ffc23d"><rect x="33" width="30" height="126"/><rect x="183" width="30" height="126"/></g></svg></div><div><b>Sharps and flats</b><small>Names of the black keys</small></div></li>
+  </ul>
+  <div class="tabs"><span class="on">Lessons</span><span>Practice</span><span>Play</span></div>
+</div></figure>
+
+<figure><figcaption>2. Learning a new key</figcaption>
+<div class="phone">
+  <div class="bar"><span class="x">&times;</span><span class="p"><i style="width:17%"></i></span><small>2 of 12</small></div>
+  <div class="in grow">
+    <div class="big" style="margin:20px 0 14px">F</div>
+    <h2>F is just left of the three black keys</h2>
+    <p class="soft" style="margin-top:10px">Find the group of three, then go to the white key at its left edge. Tap it to hear it.</p>
+  </div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><use href="#w"/><rect x="150" width="50" height="210" fill="#ffc23d"/><use href="#k"/><text x="175" y="190">F</text></svg></div>
+  <div class="in"><span class="btn">Next</span></div>
+</div></figure>
+
+<figure><figcaption>3. Exercise: find the key</figcaption>
+<div class="phone">
+  <div class="bar"><span class="x">&times;</span><span class="p"><i style="width:50%"></i></span><small>6 of 12</small></div>
+  <div class="ask grow">
+    <h2>Tap this key</h2>
+    <div class="big" style="font-size:170px;margin-top:20px">A</div>
+  </div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><use href="#w"/><use href="#k"/></svg></div>
+  <div class="in"><span class="btn line">Show me a hint</span></div>
+</div></figure>
+
+<figure><figcaption>4. After a wrong tap</figcaption>
+<div class="phone">
+  <div class="bar"><span class="x">&times;</span><span class="p"><i style="width:50%"></i></span><small>6 of 12</small></div>
+  <div class="ask grow">
+    <h2>Tap this key</h2>
+    <div class="big" style="margin-top:14px">A</div>
+  </div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><use href="#w"/><rect x="200" width="50" height="210" fill="#eda3a7"/><rect x="250" width="50" height="210" fill="#ffc23d"/><use href="#k"/><text x="225" y="190">G</text><text x="275" y="190">A</text></svg></div>
+  <div class="say bad"><b>That was G</b><p>A is one step to the right, between the last two of the three black keys.</p><p style="margin-top:12px;font-weight:700">Tap A to go on.</p></div>
+</div></figure>
+
+<figure><figcaption>5. Exercise: name the key</figcaption>
+<div class="phone">
+  <div class="bar"><span class="x">&times;</span><span class="p"><i style="width:75%"></i></span><small>9 of 12</small></div>
+  <div class="ask grow"><h2>Which key is lit?</h2></div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><use href="#w"/><rect x="300" width="50" height="210" fill="#ffc23d"/><use href="#k"/></svg></div>
+  <div class="in" style="padding-top:28px;padding-bottom:44px"><div class="choices"><span class="btn">F</span><span class="btn">G</span><span class="btn">A</span><span class="btn">B</span></div></div>
+</div></figure>
+
+<figure><figcaption>6. Lesson finished</figcaption>
+<div class="phone">
+  <div class="in grow" style="padding-top:48px">
+    <h2 style="font-size:29px">You know F, G, A and B</h2>
+    <p style="margin-top:12px">11 of 12 right on the first try.</p>
+    <p class="soft" style="margin-top:6px">You mixed up G and A once, so A will come back in the next lesson.</p>
+  </div>
+  <div class="in" style="padding-bottom:12px"><b>Your keyboard so far</b>
+    <div class="key"><span><i style="background:#7ccaa6"></i>Know it</span><span><i style="background:#ffc23d"></i>Needs practice</span><span><i style="background:#14181f"></i>Not learned</span></div></div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><rect width="350" height="210" fill="#7ccaa6"/><rect x="250" width="50" height="210" fill="#ffc23d"/><use href="#k"/><text x="25" y="190">C</text><text x="75" y="190">D</text><text x="125" y="190">E</text><text x="175" y="190">F</text><text x="225" y="190">G</text><text x="275" y="190">A</text><text x="325" y="190">B</text></svg></div>
+  <div class="in"><span class="btn">Next: All white keys</span><span class="btn line" style="margin-top:10px">Back to lessons</span></div>
+</div></figure>
+<figure><figcaption>7. Microphone setup (first time you turn listening on)</figcaption>
+<div class="phone">
+  <div class="bar"><span class="x">&times;</span><span class="p"><i style="width:66%"></i></span><small>2 of 3</small></div>
+  <div class="in grow">
+    <h2 style="margin-top:16px">Play the lit key on your piano</h2>
+    <p class="soft" style="margin-top:10px">It is the C nearest the middle. Put the phone on or beside the piano.</p>
+    <div class="level"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+    <p><b>I can hear you.</b> The sound level is good.</p>
+    <p class="soft" style="margin-top:14px;font-size:14px">The sound is checked on this phone. Nothing is recorded or sent.</p>
+  </div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><use href="#w"/><rect width="50" height="210" fill="#ffc23d"/><use href="#k"/><text x="25" y="190">C</text></svg></div>
+  <div class="in"><span class="btn line">Use the screen instead</span></div>
+</div></figure>
+
+<figure><figcaption>8. Exercise with the real piano</figcaption>
+<div class="phone">
+  <div class="bar"><span class="x">&times;</span><span class="p"><i style="width:58%"></i></span><small>7 of 12</small></div>
+  <div class="ask grow" style="padding-top:26px">
+    <h2>Play this on your piano</h2>
+    <div class="big" style="font-size:150px;margin-top:8px">G</div>
+    <p style="margin-top:6px">Listening<span class="sw"></span></p>
+  </div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 210"><use href="#w"/><rect x="200" width="50" height="210" fill="#7ccaa6"/><use href="#k"/><text x="225" y="190">G</text></svg></div>
+  <div class="say good"><b>Yes, that was G</b><p>The next key comes by itself, so your hands can stay on the piano.</p></div>
+</div></figure>
+
+<figure><figcaption>9. Freestyle: play anything, see the tone</figcaption>
+<div class="phone">
+  <div class="in" style="padding-bottom:0"><div class="seg"><span class="on">Listen to piano</span><span>Play on screen</span></div></div>
+  <div class="ask grow" style="padding-top:22px">
+    <p class="soft">You played</p>
+    <div class="big" style="font-size:150px">F<span style="font-size:80px;vertical-align:48px">&#9839;</span></div>
+    <p style="font-size:19px;margin-top:4px"><b>F sharp</b>, also called G flat</p>
+    <p class="soft">Octave 4, 370 Hz, in tune</p>
+  </div>
+  <div class="in" style="padding-top:0;padding-bottom:14px"><p class="soft" style="font-size:14px">Last played</p><div class="past"><span>C</span><span>E</span><span>G</span><span>A</span><span>F&#9839;</span></div></div>
+  <div class="piano"><div class="felt"></div><svg viewBox="0 0 350 170"><use href="#w" width="350" height="210"/><use href="#k" width="350" height="210"/><rect x="184" width="28" height="125" rx="3" fill="#ffc23d"/></svg></div>
+  <div class="tabs"><span>Lessons</span><span>Practice</span><span class="on">Play</span></div>
+</div></figure>
+</div>
+
+<figure class="last"><figcaption style="max-width:760px;margin:0 auto 14px">10. Play on screen (phone on its side, two octaves)</figcaption>
+<div class="phone wide">
+  <div class="bar"><span class="x">&times;</span><b>Play</b><span class="grow"></span><span>Key names<span class="sw"></span></span></div>
+  <div class="piano grow"><div class="felt"></div><svg viewBox="0 0 700 262" preserveAspectRatio="none" style="height:268px"><rect width="700" height="262" fill="#fbfcfd"/><rect x="200" width="50" height="262" fill="#ffc23d"/><use href="#k" width="350" height="210"/><use href="#k" x="350" width="350" height="210"/><path d="M50 200V262M100 200V262M150 200V262M200 200V262M250 200V262M300 200V262M350 200V262M400 200V262M450 200V262M500 200V262M550 200V262M600 200V262M650 200V262" stroke="#14181f" stroke-width="2"/><text x="25" y="240">C</text><text x="75" y="240">D</text><text x="125" y="240">E</text><text x="175" y="240">F</text><text x="225" y="240">G</text><text x="275" y="240">A</text><text x="325" y="240">B</text><text x="375" y="240">C</text><text x="425" y="240">D</text><text x="475" y="240">E</text><text x="525" y="240">F</text><text x="575" y="240">G</text><text x="625" y="240">A</text><text x="675" y="240">B</text></svg></div>
+</div></figure>
+</div>
+</body>
+</html>
