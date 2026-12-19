@@ -1,9 +1,10 @@
 // Start: the tabs, lesson list, practice, about, and update notice.
 import { h, mini, SHARP, FLAT, isBlack } from './keys.js';
-import { LESSONS, KNOWN } from './lessons.js';
+import { LESSONS, hardest } from './lessons.js';
 import { mic, stayAwake, wantsAwake } from './audio.js';
 import { S, save, resetProgress } from './store.js';
 import { startLesson } from './lesson.js';
+import { pianoScreen, heat, scale } from './piano.js';
 import { playScreen, setupMic } from './play.js';
 
 const root = document.getElementById('app');
@@ -17,7 +18,7 @@ export function show(el, opts = {}) {
   root.replaceChildren(el);
   root.scrollTop = 0;
 }
-const SCREENS = { home, practice, about, play: playScreen };
+const SCREENS = { home, practice, about, piano: pianoScreen, play: playScreen };
 export function go(name) {
   stayAwake(false);
   SCREENS[name]();
@@ -35,7 +36,7 @@ export function toggle(label, on, change) {
   return b;
 }
 
-export const tabs = (here) => h('nav.tabs', null, [['home', 'Lessons'], ['practice', 'Practice'], ['play', 'Play']].map(([id, t]) =>
+export const tabs = (here) => h('nav.tabs', null, [['home', 'Lessons'], ['practice', 'Practice'], ['piano', 'Piano'], ['play', 'Play']].map(([id, t]) =>
   h('button', { 'aria-current': id === here ? 'page' : null, onclick: () => go(id) }, t)));
 
 function home() {
@@ -57,34 +58,19 @@ function home() {
     h('ul.list', null, LESSONS.map((l, i) => {
       const status = S.run?.id === l.id && S.run.at ? h('small', null, `${S.run.at} of ${S.run.steps.length}`) : S.done[l.id] ? h('span.tick', null, 'Done') : '';
       return h('li', null, h(l === next ? 'button.now' : S.done[l.id] ? 'button' : 'button.later', { onclick: () => startLesson(l.id) },
-        mini(l.mini, l.octaves), h('span', null, h('b', null, l.title), h('small', null, l.sub)), status));
+        mini(l.pcs), h('span', null, h('b', null, l.title), h('small', null, l.sub)), status));
     })),
     tabs('home')));
 }
 
-// the keyboard coloured by how well you know each key
-export function scoreBoard() {
-  const el = h('section.board', null, h('b', null, 'Your keyboard so far'),
-    h('div.legend', null, h('span.know', null, 'Know it'), h('span.weak', null, 'Needs practice'), h('span.none', null, 'Not learned')));
-  const keys = h('div.keys', { 'aria-hidden': 'true' });
-  const at = { 1: 33, 3: 87, 6: 183, 8: 235, 10: 287 };
-  let white = 0;
-  for (let pc = 0; pc < 12; pc++) {
-    const s = S.score[pc], cls = s === undefined ? '' : s >= KNOWN ? '.good' : '.gold', black = isBlack(pc);
-    keys.append(h(`div.k.${black ? 'bk' : 'wk'}${cls}`, { style: `left:${(black ? at[pc] : 50 * white++) / 3.5}%;width:${(black ? 30 : 50) / 3.5}%` }, h('span', null, black || s === undefined ? '' : SHARP[pc])));
-  }
-  el.append(h('div.piano', null, h('div.felt'), keys));
-  return el;
-}
-
 function practice() {
-  const known = Object.keys(S.score).map(Number), weak = known.filter((p) => S.score[p] < KNOWN);
-  const names = weak.map((p) => (isBlack(p) ? `${SHARP[p]}/${FLAT[p]}` : SHARP[p])).join(', ');
+  const any = Object.keys(S.last).length;
+  const hard = hardest(S.last).slice(0, 4).map((p) => (isBlack(p) ? `${SHARP[p]}/${FLAT[p]}` : SHARP[p])).join(', ');
   show(h('div.lesson', null,
     h('div.body.result', null, h('h2', null, 'Practice'),
-      h('p', null, !known.length ? 'Practice mixes the keys you have learned. Finish lesson 2 first to have some.' : weak.length ? `Ten quick questions, with more of these: ${names}.` : 'Ten quick questions on the keys you know.')),
-    scoreBoard(),
-    h('div.foot', null, known.length ? h('button.btn', { onclick: () => startLesson('practice') }, S.run?.id === 'practice' ? 'Continue' : 'Start practice') : h('button.btn', { onclick: () => go('home') }, 'Go to lessons')),
+      h('p', null, !any ? 'Practice mixes the keys you have learned. Do lesson 1 first to have some.' : hard ? `Ten quick questions, with more of these: ${hard}.` : 'Ten quick questions on the keys you know.')),
+    scale(), heat(),
+    h('div.foot', null, any ? h('button.btn', { onclick: () => startLesson('practice') }, S.run?.id === 'practice' ? 'Continue' : 'Start practice') : h('button.btn', { onclick: () => go('home') }, 'Go to lessons')),
     tabs('practice')));
 }
 
@@ -99,7 +85,7 @@ function about() {
   show(h('div.lesson', null,
     h('div.bar', null, h('button.x', { 'aria-label': 'Back', onclick: () => go('home') }, '×'), h('b', null, 'About')),
     h('div.body', null, h('h2', null, 'Piano Keys'), h('p', null, 'Version ', version),
-      h('p.soft', null, 'Learn the names of the piano keys. Works offline. Your progress stays on this device, and sound from the microphone never leaves it.'),
+      h('p.soft', null, 'Learn the piano keys and their notes. Works offline. Your progress stays on this device, and sound from the microphone never leaves it.'),
       h('p.soft', null, 'Piano sound: Salamander Grand Piano by Alexander Holm, ', h('a', { href: 'https://creativecommons.org/licenses/by/3.0/', target: '_blank', rel: 'noopener' }, 'CC BY 3.0'), '.'),
       h('p', null, h('a', { href: 'https://paypal.me/neckfors', target: '_blank', rel: 'noopener' }, '\u2665 Support the author'))),
     h('div.foot', null, h('button.btn', { onclick: () => setupMic() }, 'Set up the microphone'), wipe)));

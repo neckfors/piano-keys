@@ -2,11 +2,15 @@
 
 **Open it: https://neckfors.github.io/piano-keys/**
 
-An installable web app for learning the names of the piano keys. Works offline, and can listen to a real piano.
+An installable web app for learning the piano keys and their notes. Works offline, and can listen to a real piano.
 
-- **Lessons**: six short lessons (black key pattern, C D E, F G A B, all white keys, octaves, sharps and flats). A wrong
-  answer shows which key you hit, where the right one is, and how to find it. Keys you miss come back more often.
-- **Practice**: the app names a key you have learned and you tap or play it, ten times. Also a keyboard showing which ones you know.
+- **Lessons**: nine short lessons that add a few keys at a time: C D, E F, those four together, G A B, all white keys, two
+  black keys, three black keys, all black keys, all keys. First you see the new keys, then the app names one and you tap or
+  play it. A wrong key shows which one you hit and where the right one is.
+- **Notes**: every key is also shown as a note on the five lines.
+- **Practice**: ten questions on the keys you have learned, mostly the ones you miss.
+- **Piano**: one octave coloured by your last 10 guesses for each key, from red to green. Ten right in a row gives the key a
+  star, and one miss takes it away. Tap a key for its sound, its note and your last guesses.
 - **Play**: freestyle. Play any key on your piano and the app names it, or play on the screen.
 - **Listening** can be switched on or off at any time. The sound is analysed on the device; nothing is recorded or sent.
 
@@ -28,8 +32,10 @@ Then open http://localhost:8771. On localhost the offline part is off unless you
 | File | What |
 |---|---|
 | `js/app.js` | start, tabs, lesson list, practice, about, updates |
+| `js/piano.js` | Piano tab, and the keyboard coloured by how well you know it |
+| `js/staff.js` | notes on the five lines |
 | `js/lesson.js` | the lesson screens |
-| `js/lessons.js` | lesson contents, and which question comes next |
+| `js/lessons.js` | lesson contents, which question comes next, how well a key is known |
 | `js/play.js` | freestyle, screen piano, microphone setup |
 | `js/audio.js` | piano sound and microphone |
 | `js/pitch.js` | works out which key is sounding |
