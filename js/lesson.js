@@ -6,7 +6,8 @@ import { S, save } from './store.js';
 import { go, show, toggle, scoreBoard } from './app.js';
 
 export function startLesson(id) {
-  if (S.run?.id !== id) {
+  const old = id === 'practice' && S.run?.steps.some((s) => s.k === 'name'); // saved before practice was tap only
+  if (S.run?.id !== id || old) {
     const steps = id === 'practice' ? practiceSteps(S.score) : makeSteps(id, S.score);
     S.run = { id, at: 0, steps, right: 0, missed: [] };
     save();

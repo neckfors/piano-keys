@@ -6,7 +6,7 @@ An installable web app for learning the names of the piano keys. Works offline, 
 
 - **Lessons**: six short lessons (black key pattern, C D E, F G A B, all white keys, octaves, sharps and flats). A wrong
   answer shows which key you hit, where the right one is, and how to find it. Keys you miss come back more often.
-- **Practice**: ten mixed questions on the keys you have learned, and a keyboard showing which ones you know.
+- **Practice**: the app names a key you have learned and you tap or play it, ten times. Also a keyboard showing which ones you know.
 - **Play**: freestyle. Play any key on your piano and the app names it, or play on the screen.
 - **Listening** can be switched on or off at any time. The sound is analysed on the device; nothing is recorded or sent.
 

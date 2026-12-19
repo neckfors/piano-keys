@@ -43,7 +43,7 @@ const octave = (pc, high) => ({
 });
 
 // n exercises over pcs, never the same key twice in a row, keys that need work more often
-function drill(pcs, n, score, avoid) {
+function drill(pcs, n, score, avoid, tapOnly) {
   const out = [];
   let bag = [], last = avoid;
   for (let i = 0; i < n; i++) {
@@ -51,7 +51,7 @@ function drill(pcs, n, score, avoid) {
     let at = bag.findIndex((p) => p !== last);
     if (at < 0) { bag.push(...shuffle(pcs)); at = Math.max(0, bag.findIndex((p) => p !== last)); }
     last = bag.splice(at, 1)[0];
-    out.push((i + rnd(2)) % 3 === 2 ? name(last) : find(last));
+    out.push(!tapOnly && (i + rnd(2)) % 3 === 2 ? name(last) : find(last));
   }
   return out;
 }
@@ -89,7 +89,8 @@ export function makeSteps(id, score = {}) {
   return out.concat(drill([...pcs, ...weakOutside(pcs, score).slice(0, 2)], STEPS - out.length, score, out.length ? last : undefined));
 }
 
-export const practiceSteps = (score) => drill(Object.keys(score).map(Number), 10, score);
+// practice only names a key to tap or play, never answer buttons
+export const practiceSteps = (score) => drill(Object.keys(score).map(Number), 10, score, undefined, true);
 
 // Is this key right for the step? 'octave' = right name, wrong octave
 export function check(step, midi) {

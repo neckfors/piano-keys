@@ -26,6 +26,10 @@ test('mixed drills never ask the same key twice in a row', () => {
   }
 });
 
+test('practice only asks you to tap a key', () => {
+  for (let r = 0; r < 300; r++) assert.ok(practiceSteps({ 0: 1, 1: 0, 2: 0, 4: 3 }).every((s) => s.k === 'find' && s.big));
+});
+
 test('practice works with a single learned key', () => assert.equal(practiceSteps({ 0: 0 }).length, 10));
 
 test('any octave counts, except where the octave is the question', () => {
