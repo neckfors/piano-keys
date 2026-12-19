@@ -1,6 +1,6 @@
 // The Practice tab: choose keys, then find them one by one while a timer runs down, until you stop.
 import { h, keyboard, spoken, bothNames, SHARP, WHITE, BLACK, isBlack } from './keys.js';
-import { addGuess, hardest, nextKey } from './lessons.js';
+import { addGuess, nextKey } from './lessons.js';
 import { noteOn, noteOff, mic, micProblem, stayAwake } from './audio.js';
 import { staff } from './staff.js';
 import { S, save } from './store.js';
@@ -27,9 +27,8 @@ function pace(changed) {
 
 export function practiceScreen() {
   let keys = chosen();
-  const hard = hardest(S.last).slice(0, 4);
-  const quick = [['White', WHITE], ['Black', BLACK], ['All', ALL], ['Hardest', hard]].map(([name, pcs]) =>
-    [pcs, h('button', { disabled: !pcs.length, onclick: () => choose(pcs) }, name)]);
+  const quick = [['White', WHITE], ['Black', BLACK], ['All', ALL]].map(([name, pcs]) =>
+    [pcs, h('button', { onclick: () => choose(pcs) }, name)]);
   const text = h('p', { 'aria-live': 'polite' }), start = h('button.btn', { onclick: () => run(keys) }, 'Start practice');
   const piano = keyboard({ up: noteOff, down: (m) => { noteOn(m); const p = m % 12; choose(keys.includes(p) ? keys.filter((k) => k !== p) : [...keys, p]); } });
 
@@ -43,7 +42,7 @@ export function practiceScreen() {
     const what = [[WHITE, 'all the white keys'], [BLACK, 'all the black keys'], [ALL, 'all the keys']].find(([pcs]) => same(pcs, keys))?.[1];
     text.textContent = !keys.length ? 'No keys chosen.' : `${keys.length} ${keys.length > 1 ? 'keys' : 'key'} chosen: ${what || keys.map((p) => SHARP[p]).join(', ')}`;
     start.disabled = !keys.length;
-    for (const [pcs, b] of quick) b.setAttribute('aria-pressed', String(pcs.length > 0 && same(pcs, keys)));
+    for (const [pcs, b] of quick) b.setAttribute('aria-pressed', String(same(pcs, keys)));
     piano.light(Object.fromEntries(keys.map((p) => [60 + p, 'gold'])), new Set(piano.keys.keys()));
     for (const [m, k] of piano.keys) { k.setAttribute('aria-label', spoken(bothNames(m % 12))); k.setAttribute('aria-pressed', String(keys.includes(m % 12))); }
   }

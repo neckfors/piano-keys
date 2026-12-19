@@ -113,9 +113,9 @@ h2 { font-size: 27px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .pace b { display: block; font-size: 32px; line-height: 1.1; }
 .pace small { color: var(--soft); font-size: 14px; }
 .rnd { width: 72px; height: 54px; border-radius: 12px; background: var(--ivory); box-shadow: inset 0 0 0 2px var(--lacquer); font-size: 32px; line-height: 1; touch-action: manipulation; }
-.rnd:disabled, .chips :disabled { opacity: .4; }
+.rnd:disabled { opacity: .4; }
 .pace + .foot { padding-top: 4px; }
-.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: auto; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
 .chips button { min-height: 44px; border-radius: 10px; background: var(--ivory); box-shadow: inset 0 0 0 1px #9aa5b1; font-size: 15px; }
 .chips [aria-pressed=true] { background: var(--lacquer); color: #fff; font-weight: 700; }
 .hard.missed li { grid-template-columns: 90px 1fr; }
