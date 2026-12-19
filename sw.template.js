@@ -19,7 +19,7 @@ self.addEventListener('message', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // The page itself is cached as './', never 'index.html' (Cloudflare Pages redirects that one).
+  // The page itself is cached as './', never 'index.html'.
   e.respondWith(caches.open(CACHE)
     .then((c) => c.match(req.mode === 'navigate' ? './' : req, { ignoreSearch: true }))
     .then((hit) => hit || fetch(req)));

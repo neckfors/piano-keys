@@ -1,5 +1,7 @@
 # Piano Keys
 
+**Open it: https://neckfors.github.io/piano-keys/**
+
 An installable web app for learning the names of the piano keys. Works offline, and can listen to a real piano.
 
 - **Lessons**: six short lessons (black key pattern, C D E, F G A B, all white keys, octaves, sharps and flats). A wrong
@@ -38,10 +40,7 @@ After any change run `py -3 -I build-sw.py`, so installed apps find the new vers
 
 ## Publish
 
-    py -3 -I deploy.py
-
-Uploads the app files to Cloudflare Pages. The project name is read from `.pages-project`, which is not in git, because the
-address is unlisted for now. Search engines are told not to list it (`_headers`, written by `deploy.py`).
+Push to `main`. GitHub Pages serves the repo as it is, and the app is listed on https://neckfors.github.io by itself.
 
 ## Tests
 
@@ -55,3 +54,7 @@ floats, named like the originals, and point `PIANO_SAMPLES` to it:
 ## Credits
 
 Piano sound: Salamander Grand Piano by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+## Support
+
+If you like the app, you can support the author on [PayPal](https://paypal.me/neckfors). Thank you!

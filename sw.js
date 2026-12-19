@@ -1,5 +1,5 @@
 // Service worker. sw.js is generated from sw.template.js by `py -3 -I build-sw.py` (fills in VERSION and FILES).
-const VERSION = '2026.12.19.1';
+const VERSION = '2026.12.19.2';
 const FILES = [
  "./",
  "manifest.webmanifest",
@@ -44,7 +44,7 @@ self.addEventListener('message', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // The page itself is cached as './', never 'index.html' (Cloudflare Pages redirects that one).
+  // The page itself is cached as './', never 'index.html'.
   e.respondWith(caches.open(CACHE)
     .then((c) => c.match(req.mode === 'navigate' ? './' : req, { ignoreSearch: true }))
     .then((hit) => hit || fetch(req)));

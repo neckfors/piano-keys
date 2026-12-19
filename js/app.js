@@ -100,7 +100,8 @@ function about() {
     h('div.bar', null, h('button.x', { 'aria-label': 'Back', onclick: () => go('home') }, '×'), h('b', null, 'About')),
     h('div.body', null, h('h2', null, 'Piano Keys'), h('p', null, 'Version ', version),
       h('p.soft', null, 'Learn the names of the piano keys. Works offline. Your progress stays on this device, and sound from the microphone never leaves it.'),
-      h('p.soft', null, 'Piano sound: Salamander Grand Piano by Alexander Holm, ', h('a', { href: 'https://creativecommons.org/licenses/by/3.0/', target: '_blank', rel: 'noopener' }, 'CC BY 3.0'), '.')),
+      h('p.soft', null, 'Piano sound: Salamander Grand Piano by Alexander Holm, ', h('a', { href: 'https://creativecommons.org/licenses/by/3.0/', target: '_blank', rel: 'noopener' }, 'CC BY 3.0'), '.'),
+      h('p', null, h('a', { href: 'https://paypal.me/neckfors', target: '_blank', rel: 'noopener' }, '\u2665 Support the author'))),
     h('div.foot', null, h('button.btn', { onclick: () => setupMic() }, 'Set up the microphone'), wipe)));
 }
 
