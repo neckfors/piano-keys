@@ -36,6 +36,13 @@ Then open http://localhost:8771. On localhost the offline part is off unless you
 
 After any change run `py -3 -I build-sw.py`, so installed apps find the new version. `sw.js` is generated from `sw.template.js`.
 
+## Publish
+
+    py -3 -I deploy.py
+
+Uploads the app files to Cloudflare Pages. The project name is read from `.pages-project`, which is not in git, because the
+address is unlisted for now. Search engines are told not to list it (`_headers`, written by `deploy.py`).
+
 ## Tests
 
     node --test
