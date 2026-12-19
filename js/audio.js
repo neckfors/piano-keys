@@ -30,7 +30,7 @@ export async function noteOn(midi) {
   noteOff(midi);
   ringing.set(midi, mark);
   await loadSounds();
-  const root = 57 + Math.round((midi - 57) / 3) * 3, buffer = buffers.get(root);
+  const root = Math.max(57, Math.min(84, 57 + Math.round((midi - 57) / 3) * 3)), buffer = buffers.get(root);
   if (!buffer || mic.on) return;
   const src = c.createBufferSource(), gain = c.createGain();
   src.buffer = buffer;

@@ -65,5 +65,5 @@ export function pianoScreen() {
     ].filter(Boolean));
   }
   overview();
-  show(h('div.lesson', null, body, scale(), piano, tabs('piano')));
+  show(h('div.lesson', null, body, scale(), piano, tabs('piano')), { key: (m) => pick(m % 12) });
 }

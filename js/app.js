@@ -2,6 +2,7 @@
 import { h, mini } from './keys.js';
 import { LESSONS } from './lessons.js';
 import { mic, stayAwake, wantsAwake } from './audio.js';
+import { midi, midiProblem } from './midi.js';
 import { S, save, resetProgress } from './store.js';
 import { startLesson } from './lesson.js';
 import { practiceScreen } from './practice.js';
@@ -12,7 +13,8 @@ const root = document.getElementById('app');
 let now = {};
 
 // Puts a screen up. keepMic: it listens itself; leave: called when it goes; hide: called when the app goes to
-// the background; resume: called when it is looked at again
+// the background; resume: called when it is looked at again;
+// key: called with each key played on a MIDI keyboard; input: called when such a keyboard comes or goes
 export function show(el, opts = {}) {
   now.leave?.();
   now = opts;
@@ -26,6 +28,9 @@ export function go(name) {
   SCREENS[name]();
 }
 
+midi.key = (m) => now.key?.(m);
+midi.changed = () => now.input?.();
+
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { now.hide?.(); mic.stop(); return; } // never listen in the background
   if (wantsAwake()) stayAwake(true);
@@ -36,6 +41,21 @@ export function toggle(label, on, change) {
   const b = h('button.toggle', { type: 'button', role: 'switch', 'aria-checked': String(!!on) }, label, h('span.sw'));
   b.onclick = () => { on = !on; b.setAttribute('aria-checked', String(on)); change(on); };
   return b;
+}
+
+// the switch for listening with the microphone, or a line instead when a MIDI keyboard is connected
+export const listenSwitch = (label, change) => (midi.on ? h('p.midi', { role: 'status' }, 'MIDI keyboard connected') : toggle(label, S.listen, change));
+
+function midiPart() {
+  if (midi.on) return toggle('Sound from the app', S.midiSound, (on) => { S.midiSound = on; save(); });
+  if (!midi.can) return null;
+  const told = h('p.soft', { role: 'status' });
+  const ask = async () => {
+    told.textContent = '';
+    try { await midi.connect(); } catch (e) { told.textContent = midiProblem(e); return; }
+    if (!midi.on) told.textContent = 'No MIDI keyboard found. Plug it in, and it connects by itself.';
+  };
+  return h('div', null, h('button.midi', { onclick: ask }, 'Use a MIDI keyboard'), told);
 }
 
 export const tabs = (here) => h('nav.tabs', null, [['home', 'Lessons'], ['practice', 'Practice'], ['piano', 'Piano'], ['play', 'Play']].map(([id, t]) =>
@@ -52,17 +72,17 @@ function home() {
       h('h2', null, next ? `Lesson ${number}: ${next.title}` : 'All lessons done'),
       h('p.soft', null, next ? `${going ? `${S.run.at} of ${S.run.steps.length} done. ` : ''}About ${Math.max(1, Math.round(left / 4))} min${going ? ' left' : ''}.` : 'Keep the keys fresh with a little practice.'),
       h('button.btn', { onclick: () => (next ? startLesson(next.id) : go('practice')) }, next ? (going ? 'Continue' : 'Start') : 'Practice'),
-      toggle('Listen to my piano', S.listen, (on) => {
+      listenSwitch('Listen to my piano', (on) => {
         if (on && !S.mic) return setupMic();
         S.listen = on;
         save();
-      })),
+      }), midiPart()),
     h('ul.list', null, LESSONS.map((l, i) => {
       const status = S.run?.id === l.id && S.run.at ? h('small', null, `${S.run.at} of ${S.run.steps.length}`) : S.done[l.id] ? h('span.tick', null, 'Done') : '';
       return h('li', null, h(l === next ? 'button.now' : S.done[l.id] ? 'button' : 'button.later', { onclick: () => startLesson(l.id) },
         mini(l.pcs), h('span', null, h('b', null, l.title), h('small', null, l.sub)), status));
     })),
-    tabs('home')));
+    tabs('home')), { input: home });
 }
 
 function about() {
@@ -110,3 +130,4 @@ async function watchUpdates() {
 if (useWorker) watchUpdates().catch(() => {});
 
 go('home');
+midi.resume().catch(() => {});

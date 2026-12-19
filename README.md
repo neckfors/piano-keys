@@ -2,7 +2,8 @@
 
 **Open it: https://neckfors.github.io/piano-keys/**
 
-An installable web app for learning the piano keys and their notes. Works offline, and can listen to a real piano.
+An installable web app for learning the piano keys and their notes. Works offline, and can listen to a real piano
+or use a MIDI keyboard.
 
 - **Lessons**: nine short lessons that add a few keys at a time: C D, E F, those four together, G A B, all white keys, two
   black keys, three black keys, all black keys, all keys. First you see the new keys, then the app names one and you tap or
@@ -14,6 +15,13 @@ An installable web app for learning the piano keys and their notes. Works offlin
   star, and one miss takes it away. Tap a key for its sound, its note and your last guesses.
 - **Play**: freestyle. Play any key on your piano and the app names it, or play on the screen.
 - **Listening** can be switched on or off at any time. The sound is analysed on the device; nothing is recorded or sent.
+
+## MIDI keyboard
+
+Plug it into the phone or computer and tap **Use a MIDI keyboard** on the Lessons tab. The browser asks for permission the first
+time; after that it connects by itself. It works in lessons, Practice, Piano and Play, in any octave, and the microphone stays
+off. The app is silent while you play it, unless you switch on **Sound from the app**. Needs Chrome or Edge, on Android or a
+computer; iPhone browsers have no MIDI.
 
 ## Limits
 
@@ -40,6 +48,7 @@ Then open http://localhost:8771. On localhost the offline part is off unless you
 | `js/lessons.js` | lesson contents, which question comes next, how well a key is known |
 | `js/play.js` | freestyle, screen piano, microphone setup |
 | `js/audio.js` | piano sound and microphone |
+| `js/midi.js` | MIDI keyboard |
 | `js/pitch.js` | works out which key is sounding |
 | `js/keys.js` | key names and the on-screen keyboard |
 | `js/store.js` | saved progress |

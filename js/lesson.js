@@ -2,10 +2,11 @@
 import { h, keyboard, place, spoken, SHARP, FLAT, isBlack } from './keys.js';
 import { LESSONS, addGuess, check, join, listNames, makeSteps, mastered } from './lessons.js';
 import { noteOn, noteOff, mic, micProblem, stayAwake } from './audio.js';
+import { midi } from './midi.js';
 import { staff, onLine } from './staff.js';
 import { heat, scale, star } from './piano.js';
 import { S, save } from './store.js';
-import { go, show, toggle } from './app.js';
+import { go, listenSwitch, show } from './app.js';
 
 export function startLesson(id) {
   if (S.run?.id !== id) {
@@ -60,16 +61,16 @@ function showStep() {
     draw(pc < step.pc ? [wrong, right] : [right, wrong]);
     foot.className = 'foot say bad';
     foot.replaceChildren(h('p', null, `${place(step.pc, step.name)}.`),
-      h('p', null, h('b', null, `${S.listen && mic.on ? 'Play' : 'Tap'} ${step.name} to go on.`)));
+      h('p', null, h('b', null, `${midi.on || (S.listen && mic.on) ? 'Play' : 'Tap'} ${step.name} to go on.`)));
   }
 
   function drawListen() {
-    listenBox.replaceChildren(problem ? h('p.warn', { role: 'alert' }, problem) : '', toggle('Listening', S.listen, async (on) => { S.listen = on; save(); await listenNow(); }));
-    if (!teach) body.firstChild.textContent = S.listen ? 'Play this key' : 'Tap this key';
+    listenBox.replaceChildren(problem ? h('p.warn', { role: 'alert' }, problem) : '', listenSwitch('Listening', async (on) => { S.listen = on; save(); await listenNow(); }));
+    if (!teach) body.firstChild.textContent = S.listen || midi.on ? 'Play this key' : 'Tap this key';
   }
   async function listenNow() {
     problem = '';
-    if (!S.listen) mic.stop();
+    if (!S.listen || midi.on) mic.stop();
     else {
       try { await mic.use((e) => { if (e.note) answer(e.note.midi); }); } catch (e) { problem = micProblem(e); S.listen = false; save(); }
     }
@@ -97,7 +98,7 @@ function showStep() {
       h('button.x', { 'aria-label': 'Close lesson', onclick: () => go('home') }, '×'),
       h('span.p', null, h('i', { style: `width:${(at / run.steps.length) * 100}%` })),
       h('small', null, `${at + 1} of ${run.steps.length}`)),
-    body, piano, foot), { keepMic: S.listen, leave: () => clearTimeout(timer), resume: listenNow });
+    body, piano, foot), { keepMic: S.listen, leave: () => clearTimeout(timer), resume: listenNow, key: answer, input: listenNow });
   listenNow();
 }
 

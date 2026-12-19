@@ -2,9 +2,10 @@
 import { h, keyboard, spoken, bothNames, SHARP, WHITE, BLACK, isBlack } from './keys.js';
 import { addGuess, nextKey } from './lessons.js';
 import { noteOn, noteOff, mic, micProblem, stayAwake } from './audio.js';
+import { midi } from './midi.js';
 import { staff } from './staff.js';
 import { S, save } from './store.js';
-import { show, tabs, toggle } from './app.js';
+import { listenSwitch, show, tabs } from './app.js';
 
 const LEAST = 1, MOST = 20; // seconds for each key
 const FLASH = 350, LOOK = 2000; // how long the right key stays green, and how long a missed key is shown (ms)
@@ -106,11 +107,12 @@ function run(pcs) {
     const leave = () => { gone = true; open = false; clearInterval(clock); clearTimeout(later); };
     show(h('div.lesson', null,
       h('div', null, h('div.bar', null, h('button.x', { 'aria-label': 'Finish', onclick: finish }, '×'), score, h('button.pz', { onclick: () => pause() }, 'Pause')), timer),
-      body, piano, pace((share) => { left *= share; bar(); })), { keepMic: S.listen, leave, hide: () => pause() });
+      body, piano, pace((share) => { left *= share; bar(); })), { keepMic: S.listen, leave, hide: () => pause(),
+      key: (m) => answer(m % 12), input: () => (midi.on ? mic.stop() : pause()) });
 
     // the timer starts when the microphone is ready
     const begin = () => { if (!gone) { ask(); clock = setInterval(tick, 50); } };
-    if (!S.listen) begin();
+    if (!S.listen || midi.on) begin();
     else {
       mic.use((e) => { if (e.note) answer(e.note.midi % 12); }).then(() => (gone ? document.hidden && mic.stop() : begin()), (e) => {
         S.listen = false;
@@ -123,9 +125,9 @@ function run(pcs) {
   // the key is hidden, so a pause gives no extra time to think
   function pause(problem) {
     show(h('div.lesson', null,
-      h('div.body.ask', null, h('h2', null, 'Paused'), problem && h('p.warn', { role: 'alert' }, problem), toggle('Listen to my piano', S.listen, (on) => { S.listen = on; save(); })),
+      h('div.body.ask', null, h('h2', null, 'Paused'), problem && h('p.warn', { role: 'alert' }, problem), listenSwitch('Listen to my piano', (on) => { S.listen = on; save(); })),
       pace(),
-      h('div.foot', null, h('button.btn', { onclick: play }, 'Go on'), h('button.btn.line', { onclick: finish }, 'Finish'))));
+      h('div.foot', null, h('button.btn', { onclick: play }, 'Go on'), h('button.btn.line', { onclick: finish }, 'Finish'))), { input: () => pause() });
   }
 
   function finish() {

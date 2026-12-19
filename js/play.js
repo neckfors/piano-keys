@@ -1,6 +1,7 @@
-// The Play tab (freestyle: names any key you play) and the microphone setup.
+// The Play tab (freestyle: names any key you play on a real piano or a MIDI keyboard) and the microphone setup.
 import { h, keyboard, SHARP, FLAT, isBlack, spoken } from './keys.js';
 import { noteOn, noteOff, mic, micProblem, stayAwake, loadSounds } from './audio.js';
+import { midi } from './midi.js';
 import { S, save } from './store.js';
 import { go, show, tabs, toggle } from './app.js';
 
@@ -28,15 +29,15 @@ export function playScreen() {
 
 function freestyle(seg) {
   const piano = keyboard({}), level = meter(), past = [];
-  const tone = h('div.body.ask', { 'aria-live': 'polite' }), row = h('div.past');
+  const tone = h('div.body.ask', { 'aria-live': 'polite' }), by = h('p.midi', null, 'MIDI keyboard connected'), row = h('div.past');
   const waiting = () => tone.replaceChildren(h('h2', null, 'Play a key on your piano'), h('p.soft', null, 'One key at a time. The app shows which tone it was.'));
-  const note = ({ midi, cents, freq }) => {
-    const pc = midi % 12, off = Math.abs(cents);
+  const note = ({ midi: m, cents, freq }) => {
+    const pc = m % 12, off = Math.abs(cents);
     tone.replaceChildren(
       h('p.soft', null, 'You played'),
       h('div.big.huge', null, SHARP[pc]),
       isBlack(pc) ? h('p.also', null, h('b', null, spoken(SHARP[pc])), `, also called ${spoken(FLAT[pc])}`) : '',
-      h('p.soft', null, `Octave ${Math.floor(midi / 12) - 1}, ${freq < 100 ? freq.toFixed(1) : Math.round(freq)} Hz, ${off <= 10 ? 'in tune' : `${off} cents ${cents < 0 ? 'low' : 'high'}`}`));
+      h('p.soft', null, `Octave ${Math.floor(m / 12) - 1}${!freq ? '' : `, ${freq < 100 ? freq.toFixed(1) : Math.round(freq)} Hz, ${off <= 10 ? 'in tune' : `${off} cents ${cents < 0 ? 'low' : 'high'}`}`}`));
     past.push(SHARP[pc]);
     if (past.length > 5) past.shift();
     row.replaceChildren(...past.map((n) => h('span', null, n)));
@@ -44,6 +45,9 @@ function freestyle(seg) {
   };
   const start = async () => {
     waiting();
+    level.hidden = midi.on;
+    by.hidden = !midi.on;
+    if (midi.on) { mic.stop(); stayAwake(true); return; }
     try {
       await mic.use((e) => { if (e.note) note(e.note); else level.set(e.level); });
       stayAwake(true);
@@ -52,7 +56,7 @@ function freestyle(seg) {
     }
   };
   show(h('div.lesson', null, h('div.pad', null, seg), tone,
-    h('div.pad', null, level, h('p.small', null, 'Last played'), row), piano, tabs('play')), { keepMic: true, resume: start });
+    h('div.pad', null, level, by, h('p.small', null, 'Last played'), row), piano, tabs('play')), { keepMic: true, resume: start, input: start, key: (m) => note({ midi: m }) });
   start();
 }
 

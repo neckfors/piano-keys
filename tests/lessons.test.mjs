@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LESSONS, addGuess, check, hardest, makeSteps, mastered, nextKey, rights } from '../js/lessons.js';
 
+import { parse } from '../js/midi.js';
+
 const ROUNDS = 300;
 const asked = (steps) => steps.filter((s) => s.k === 'find').map((s) => s.pc);
 const practice = (pcs, last, n = 10) => { const out = []; while (out.length < n) out.push(nextKey(pcs, last, out).pc); return out; };
@@ -58,6 +60,14 @@ test('the last 10 guesses decide: ten right in a row is mastered, one miss ends 
 });
 
 test('hardest keys first, keys without misses left out', () => assert.deepEqual(hardest({ 0: '1111', 2: '10', 9: '0001', 4: '1101' }), [9, 2, 4]));
+
+test('MIDI: key down and key up on any channel, everything else ignored', () => {
+  assert.deepEqual(parse([0x90, 60, 80]), { midi: 60, down: true });
+  assert.deepEqual(parse([0x95, 61, 1]), { midi: 61, down: true });
+  assert.deepEqual(parse([0x90, 60, 0]), { midi: 60, down: false });
+  assert.deepEqual(parse([0x83, 60, 64]), { midi: 60, down: false });
+  for (const other of [[0xb0, 64, 127], [0xfe], [0xf8], [0xe0, 0, 64]]) assert.equal(parse(other), null);
+});
 
 test('any octave counts', () => {
   assert.ok(check({ pc: 0 }, 48));
