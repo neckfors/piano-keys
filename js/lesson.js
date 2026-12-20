@@ -6,7 +6,7 @@ import { midi } from './midi.js';
 import { staff, onLine } from './staff.js';
 import { heat, scale, star } from './piano.js';
 import { S, save } from './store.js';
-import { go, listenSwitch, show } from './app.js';
+import { go, letterSwitch, listenSwitch, show } from './app.js';
 
 export function startLesson(id) {
   if (S.run?.id !== id) {
@@ -33,14 +33,14 @@ function showStep() {
   const next = () => { clearTimeout(timer); if (run.at >= run.steps.length) finish(run); else showStep(); };
 
   // a key was pressed on the screen, or heard from the piano
-  function answer(midi) {
+  function answer(m) {
     if (state === 'done') return;
-    const pc = midi % 12, shown = 60 + pc;
+    const pc = m % 12, shown = 60 + pc;
     if (teach) { // just exploring
       if (step.pcs.includes(pc)) draw(teachNotes(pc));
       return;
     }
-    if (check(step, midi)) {
+    if (check(step, m)) {
       state = 'done';
       const before = S.last[pc];
       S.last[pc] = addGuess(before, first);
@@ -65,8 +65,12 @@ function showStep() {
   }
 
   function drawListen() {
-    listenBox.replaceChildren(problem ? h('p.warn', { role: 'alert' }, problem) : '', listenSwitch('Listening', async (on) => { S.listen = on; save(); await listenNow(); }));
-    if (!teach) body.firstChild.textContent = S.listen || midi.on ? 'Play this key' : 'Tap this key';
+    listenBox.replaceChildren(problem ? h('p.warn', { role: 'alert' }, problem) : '', listenSwitch('Listening', async (on) => { S.listen = on; save(); await listenNow(); }), teach ? '' : letterSwitch(drawLetter));
+    if (!teach) drawLetter();
+  }
+  function drawLetter() {
+    body.classList.toggle('noletter', !S.letters);
+    body.firstChild.textContent = `${S.listen || midi.on ? 'Play' : 'Tap'} this ${S.letters ? 'key' : 'note'}`;
   }
   async function listenNow() {
     problem = '';
@@ -90,7 +94,7 @@ function showStep() {
     draw([[step.name]], false);
     body.classList.add('ask');
     body.append(h('h2', null, 'Tap this key'), h('div.big.huge', { 'aria-label': spoken(step.name) }, step.name), lines, listenBox);
-    foot.append(h('button.btn.line', { onclick: (e) => { first = false; e.currentTarget.replaceWith(h('p.hint', null, `${place(step.pc, step.name)}.`)); } }, 'Show me a hint'));
+    foot.append(h('button.btn.line', { onclick: (e) => { first = false; e.currentTarget.replaceWith(h('p.hint', null, `${S.letters ? '' : `${step.name} ${onLine(step.name)}. `}${place(step.pc, step.name)}.`)); } }, 'Show me a hint'));
   }
   drawListen();
   show(h('div.lesson', null,

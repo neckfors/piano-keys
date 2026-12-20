@@ -46,6 +46,9 @@ export function toggle(label, on, change) {
 // the switch for listening with the microphone, or a line instead when a MIDI keyboard is connected
 export const listenSwitch = (label, change) => (midi.on ? h('p.midi', { role: 'status' }, 'MIDI keyboard connected') : toggle(label, S.listen, change));
 
+// off = only the note on the lines is shown, in lessons and practice
+export const letterSwitch = (changed) => toggle('Show the letter', S.letters, (on) => { S.letters = on; save(); changed?.(); });
+
 function midiPart() {
   if (midi.on) return toggle('Sound from the app', S.midiSound, (on) => { S.midiSound = on; save(); });
   if (!midi.can) return null;

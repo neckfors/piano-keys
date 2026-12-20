@@ -100,6 +100,10 @@ h2 { font-size: 27px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .dots .y { background: #3eb278; box-shadow: none; }
 .dots .n { background: #e2555a; box-shadow: none; }
 
+/* only the note on the lines, no letter */
+.noletter .big { display: none; }
+.noletter .staff svg { max-height: 30vh; }
+
 /* MIDI keyboard */
 .midi { min-height: 44px; display: flex; align-items: center; }
 button.midi { text-decoration: underline; }

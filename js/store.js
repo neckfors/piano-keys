@@ -7,6 +7,7 @@ const fresh = () => ({
   listen: false,   // listen to the real piano in lessons
   keys: null,      // keys (pc) chosen for practice; null = the learned ones
   secs: 5,         // seconds for each key in practice
+  letters: true,   // show the letter of the key to find; false = only the note on the lines
   midiSound: false, // the app sounds when a MIDI keyboard is played
   mic: null,       // from the setup: { gate, tune }
   names: true,     // key names on the Play keyboard

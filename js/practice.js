@@ -5,7 +5,7 @@ import { noteOn, noteOff, mic, micProblem, stayAwake } from './audio.js';
 import { midi } from './midi.js';
 import { staff } from './staff.js';
 import { S, save } from './store.js';
-import { listenSwitch, show, tabs } from './app.js';
+import { letterSwitch, listenSwitch, show, tabs } from './app.js';
 
 const LEAST = 1, MOST = 20; // seconds for each key
 const FLASH = 350, LOOK = 2000; // how long the right key stays green, and how long a missed key is shown (ms)
@@ -49,7 +49,7 @@ export function practiceScreen() {
   }
   draw();
   show(h('div.lesson.pick', null,
-    h('div.body', null, h('h2', null, 'Practice'), text, h('p.soft', null, 'Tap a key to add it or take it away.'), h('div.chips', null, quick.map(([, b]) => b))),
+    h('div.body', null, h('h2', null, 'Practice'), text, h('p.soft', null, 'Tap a key to add it or take it away.'), h('div.chips', null, quick.map(([, b]) => b)), letterSwitch()),
     piano, pace(), h('div.foot', null, start), tabs('practice')));
 }
 
@@ -74,7 +74,8 @@ function run(pcs) {
       before = performance.now();
       timer.className = 'timer';
       piano.light();
-      body.replaceChildren(h('div.big.huge', { 'aria-live': 'assertive', 'aria-label': spoken(step.name) }, step.name), staff([[step.name]], false));
+      body.classList.toggle('noletter', !S.letters);
+      body.replaceChildren(S.letters && h('div.big.huge', { 'aria-live': 'assertive', 'aria-label': spoken(step.name) }, step.name) || '', staff([[step.name]], false));
       bar();
       tally();
     }
@@ -125,7 +126,7 @@ function run(pcs) {
   // the key is hidden, so a pause gives no extra time to think
   function pause(problem) {
     show(h('div.lesson', null,
-      h('div.body.ask', null, h('h2', null, 'Paused'), problem && h('p.warn', { role: 'alert' }, problem), listenSwitch('Listen to my piano', (on) => { S.listen = on; save(); })),
+      h('div.body.ask', null, h('h2', null, 'Paused'), problem && h('p.warn', { role: 'alert' }, problem), listenSwitch('Listen to my piano', (on) => { S.listen = on; save(); }), letterSwitch()),
       pace(),
       h('div.foot', null, h('button.btn', { onclick: play }, 'Go on'), h('button.btn.line', { onclick: finish }, 'Finish'))), { input: () => pause() });
   }
