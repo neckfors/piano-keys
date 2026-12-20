@@ -7,7 +7,7 @@ or use a MIDI keyboard.
 
 - **Lessons**: nine short lessons that add a few keys at a time: C D, E F, those four together, G A B, all white keys, two
   black keys, three black keys, all black keys, all keys. First you see the new keys, then the app names one and you tap or
-  play it. A wrong key turns red, and the right one yellow.
+  play it. A wrong key turns red, and the right one yellow. A finished lesson can be done again straight away.
 - **Notes**: every key is also shown as a note on the five lines. Switch off **Show the letter** in a lesson or in
   Practice to see only the note.
 - **Practice**: choose which keys you want, then find them one by one while a timer runs down. You set the seconds for each

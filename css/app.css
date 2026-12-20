@@ -68,7 +68,6 @@ h2 { font-size: 27px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .warn { background: var(--badbg); border-radius: 8px; padding: 10px 12px; }
 .pad { padding: 14px 20px 10px; }
 .foot { padding: 16px 20px 20px; min-height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-.hint { text-align: center; }
 .say { align-items: flex-start; gap: 2px; }
 .say > b { font-size: 19px; }
 .say.good { background: var(--goodbg); }

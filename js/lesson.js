@@ -94,7 +94,6 @@ function showStep() {
     draw([[step.name]], false);
     body.classList.add('ask');
     body.append(h('h2', null, 'Tap this key'), h('div.big.huge', { 'aria-label': spoken(step.name) }, step.name), lines, listenBox);
-    foot.append(h('button.btn.line', { onclick: (e) => { first = false; e.currentTarget.replaceWith(h('p.hint', null, `${S.letters ? '' : `${step.name} ${onLine(step.name)}. `}${place(step.pc, step.name)}.`)); } }, 'Show me a hint'));
   }
   drawListen();
   show(h('div.lesson', null,
@@ -121,6 +120,7 @@ function finish(run) {
       run.missed.length ? h('p.soft', null, `${listNames(run.missed)} gave you trouble, so you will see more of ${run.missed.length > 1 ? 'them' : 'it'}.`) : null),
     scale(), heat(),
     h('div.foot', null,
-      !well || !next ? h('button.btn', { onclick: () => startLesson(run.id) }, 'Do it again') : h('button.btn', { onclick: () => startLesson(next.id) }, `Next: ${next.title}`),
+      well && next ? h('button.btn', { onclick: () => startLesson(next.id) }, `Next: ${next.title}`) : null,
+      h(well && next ? 'button.btn.line' : 'button.btn', { onclick: () => startLesson(run.id) }, 'Do it again'),
       h('button.btn.line', { onclick: () => go('home') }, 'Back to lessons'))));
 }
